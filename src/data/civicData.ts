@@ -4,7 +4,8 @@ import {
   ServicePillar, 
   AudiencePainPoint, 
   DownloadableResource, 
-  InsightArticle 
+  InsightArticle,
+  BlogPost
 } from '../types';
 
 export const WHY_US_PILLARS = [
@@ -733,6 +734,39 @@ export const CIVIC_AUDIT_QUESTIONS: AuditQuestion[] = [
         riskLevel: 'critical',
         recommendation: 'Urgent risk. High-visibility civic controversies require immediate standard operating procedures to protect organizational integrity and staff safety.'
       }
+    ]
+  }
+];
+
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    id: 'community-consultation-fatigue',
+    slug: 'community-consultation-fatigue-sa',
+    title: 'Community Consultation Fatigue: A Strategic Communications Challenge for South Australian Organisations',
+    category: 'Community Engagement & Strategic Communications',
+    author: 'Adelaide CivicComms Advisory',
+    authorRole: 'Public Affairs & Community Engagement Practice',
+    date: 'November 2026',
+    readTime: '3 min read',
+    excerpt: 'Many South Australian councils, government agencies, elected representatives, and not-for-profits face declining participation rates when stakeholders feel overwhelmed or uncertain whether their input influences outcomes.',
+    paragraphs: [
+      'Community consultation is a critical part of effective decision-making for councils, government agencies, elected representatives, and not-for-profit organisations across South Australia. However, many organisations are experiencing community consultation fatigue, where participation rates decline because stakeholders feel overwhelmed by repeated requests for feedback or uncertain about whether their input influences outcomes. When communities become disengaged, organisations risk lower participation, reduced trust, and less representative feedback, making it harder to deliver successful projects, policies, and services.',
+      'Addressing consultation fatigue requires more than conducting additional surveys or engagement activities. It requires a strategic approach to communications, public relations, and public communications that demonstrates transparency, accountability, and impact. Organisations that clearly communicate why consultation matters, make participation simple and accessible, and regularly report back on outcomes are more likely to strengthen community engagement and build long-term trust. By integrating consultation into a broader strategic communications framework, South Australian councils, politicians, government agencies, and not-for-profit organisations can improve stakeholder engagement, increase participation, and create stronger community relationships.'
+    ],
+    ctaParagraph: 'Looking to improve community engagement and consultation outcomes? Adelaide CivicComms Advisory helps organisations across South Australia develop effective strategic communications, public relations, stakeholder engagement, and public communications strategies that build trust and deliver measurable results.',
+    keyInsights: [
+      'Repeated feedback requests without visible impact cause declining participation and representative gaps.',
+      'More surveys do not solve consultation fatigue — transparent, accountable strategic communications does.',
+      'Clearly explaining why consultation matters and reporting back on outcomes builds long-term public trust.',
+      'Simple, accessible participation pathways strengthen stakeholder engagement across councils, agencies, and NFPs.'
+    ],
+    tags: [
+      'Community Consultation',
+      'Strategic Communications',
+      'Public Relations',
+      'Stakeholder Engagement',
+      'South Australia',
+      'Local Government'
     ]
   }
 ];

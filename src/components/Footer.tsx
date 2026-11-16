@@ -189,6 +189,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuditModal }) 
               </li>
               <li>
                 <button
+                  onClick={() => onNavigate('blog')}
+                  className="hover:text-white hover:underline transition-colors text-left"
+                >
+                  Blog
+                </button>
+              </li>
+              <li>
+                <button
                   onClick={() => onNavigate('elections')}
                   className="hover:text-white hover:underline transition-colors text-left text-teal-300 font-medium flex items-center gap-1.5"
                 >

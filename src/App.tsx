@@ -13,6 +13,7 @@ import { AboutView } from './components/views/AboutView';
 import { ServicesView } from './components/views/ServicesView';
 import { CaseStudiesView } from './components/views/CaseStudiesView';
 import { InsightsView } from './components/views/InsightsView';
+import { BlogView } from './components/views/BlogView';
 import { ElectionsView } from './components/views/ElectionsView';
 import { ContactView } from './components/views/ContactView';
 
@@ -27,7 +28,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '') as PageId;
-      const validPages: PageId[] = ['home', 'about', 'services', 'case-studies', 'insights', 'elections', 'contact'];
+      const validPages: PageId[] = ['home', 'about', 'services', 'case-studies', 'insights', 'blog', 'elections', 'contact'];
       if (validPages.includes(hash)) {
         setCurrentPage(hash);
       }
@@ -117,6 +118,12 @@ export default function App() {
         )}
         {currentPage === 'insights' && (
           <InsightsView
+            onNavigate={handleNavigate}
+            onOpenAuditModal={handleOpenAuditModal}
+          />
+        )}
+        {currentPage === 'blog' && (
+          <BlogView
             onNavigate={handleNavigate}
             onOpenAuditModal={handleOpenAuditModal}
           />

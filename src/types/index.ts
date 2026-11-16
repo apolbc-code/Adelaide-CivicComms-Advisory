@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'about' | 'services' | 'case-studies' | 'insights' | 'elections' | 'contact';
+export type PageId = 'home' | 'about' | 'services' | 'case-studies' | 'insights' | 'blog' | 'elections' | 'contact';
 
 export interface AuditQuestionOption {
   id: string;
@@ -99,6 +99,22 @@ export interface InsightArticle {
   summary: string;
   keyTakeaway: string;
   contentSnippet?: string[];
+}
+
+export interface BlogPost {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  author: string;
+  authorRole: string;
+  date: string;
+  readTime: string;
+  excerpt: string;
+  paragraphs: string[];
+  ctaParagraph: string;
+  keyInsights: string[];
+  tags: string[];
 }
 
 export interface BriefingFormData {

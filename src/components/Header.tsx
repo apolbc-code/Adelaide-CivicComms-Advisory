@@ -39,6 +39,7 @@ export const Header: React.FC<HeaderProps> = ({
     { id: 'services', label: 'Services' },
     { id: 'case-studies', label: 'Case Studies' },
     { id: 'insights', label: 'Insights Hub' },
+    { id: 'blog', label: 'Blog' },
     { id: 'elections', label: 'Election Comms', highlight: true },
     { id: 'contact', label: 'Contact' },
   ];
@@ -161,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Zone 2: Navigation Links */}
-          <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-medium" aria-label="Main Navigation">
+          <nav className="hidden md:flex items-center gap-3.5 lg:gap-5 xl:gap-6 text-sm font-medium" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const isActive = currentPage === link.id;
               return (
