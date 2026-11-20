@@ -1,19 +1,20 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { PageId } from '../../types';
 import { civicImages } from '../../assets/images';
-import { TIMELINE_PHASES, CORE_VALUES } from '../../data/civicData';
-import { 
-  ShieldCheck, 
-  Award, 
-  Building2, 
-  CheckCircle, 
-  MapPin, 
-  Calendar,
-  FileCheck2,
+import { FOUNDER_PROFILE, WHY_WORK_WITH_EDZ, CORE_VALUES } from '../../data/civicData';
+import {
+  CheckCircle,
   ExternalLink,
-  Target,
   HeartHandshake,
-  Compass
+  Compass,
+  Users,
+  MessageSquareHeart,
+  Layers,
+  Globe2,
+  Linkedin,
+  Quote,
+  ArrowRight,
+  FileCheck2
 } from 'lucide-react';
 
 interface AboutViewProps {
@@ -22,123 +23,115 @@ interface AboutViewProps {
 }
 
 export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenAuditModal }) => {
-  const [activePhaseIndex, setActivePhaseIndex] = useState(0);
+  const whyWorkIcons = [HeartHandshake, MessageSquareHeart, Layers, Globe2];
 
   return (
     <div className="space-y-16 lg:space-y-20 pb-16">
-      {/* Header Banner */}
+      {/* Header Banner: Meet Edz */}
       <section className="bg-[#003B5C] text-white py-14 lg:py-18 border-b border-[#002840]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl space-y-4">
             <div className="flex items-center gap-2 text-xs font-bold text-[#D4A017] uppercase tracking-wider">
               <span>About Adelaide CivicComms Advisory</span>
               <span aria-hidden="true">·</span>
-              <span>Leadership & Public Affairs Pedigree</span>
+              <span>South Australia</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight font-heading">
-              18+ Years of Parliamentary Communications Discipline, Built for South Australia.
+              Meet Edz
             </h1>
             <p className="text-base sm:text-lg text-slate-200 leading-relaxed font-normal">
-              Combining high-stakes government public relations, ministerial press gallery experience, and community consultation rigor to help civic leaders communicate with integrity.
+              Relationship-focused strategic communications, stakeholder engagement, and community consultation built for South Australian councils, government agencies, civic leaders, and not-for-profits.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Mission & Vision Statement Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
-          <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-[#F7F9FB] p-2 border border-slate-200 shadow-xs shrink-0 flex items-center justify-center">
-            <img
-              src={civicImages.logo}
-              alt="Adelaide CivicComms Advisory Official Brand Mark"
-              className="w-full h-full object-contain"
-            />
-          </div>
-          <div className="space-y-2 flex-1">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#0077B6] uppercase tracking-wider">
-              <Compass className="w-4 h-4" />
-              <span>Our Foundational Mission</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#003B5C] font-heading">
-              "To help public sector, community and civic organisations communicate more effectively, build trust and create meaningful engagement."
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed font-normal">
-              We reject shallow political spin and generic lifestyle marketing in favour of evidence-based consultation, statutory compliance, and democratic accountability.
-            </p>
-          </div>
-          <button
-            onClick={() => onOpenAuditModal('General Consultation')}
-            className="shrink-0 px-6 py-3 bg-[#0077B6] hover:bg-[#005B8C] text-white text-xs font-bold rounded-lg shadow-sm transition-colors whitespace-nowrap"
-          >
-            Meet With Principal Advisor
-          </button>
-        </div>
-      </section>
-
-      {/* Founder Profile & Bio */}
+      {/* Version 2: Professional Bio Summary & Founder Portrait */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
-            {/* Founder Image */}
-            <div className="lg:col-span-5 relative bg-slate-900 min-h-[380px] lg:min-h-full">
-              <img
-                src={civicImages.founder}
-                alt="Principal Advisor & Founder of Adelaide CivicComms Advisory in Adelaide executive office overlooking parklands"
-                className="w-full h-full object-cover object-top"
-                referrerPolicy="no-referrer"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <span className="text-lg font-bold block font-heading">Victoria M. Stirling FAICD</span>
-                <span className="text-xs text-[#D4A017] font-semibold">
-                  Principal & Founder · Adelaide CivicComms Advisory
-                </span>
-                <span className="text-[11px] text-slate-300 block mt-1">
-                  18+ Years Parliamentary PR, Ministerial Press Secretary & Civic Engagement Director
-                </span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-0 items-center">
+            {/* Founder Office Portrait (Left on Desktop, Above Content on Mobile) */}
+            <div className="lg:col-span-5 bg-[#F7F9FB] p-6 sm:p-8 lg:p-10 flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r border-slate-200 h-full">
+              <div className="relative w-full max-w-sm rounded-xl overflow-hidden shadow-md border border-slate-200 bg-white mx-auto">
+                <picture>
+                  <source
+                    srcSet={`${civicImages.founder400} 480w, ${civicImages.founder800} 800w`}
+                    sizes="(max-width: 1024px) 100vw, 384px"
+                    type="image/webp"
+                  />
+                  <img
+                    src={civicImages.founder}
+                    alt="Edz, founder of Adelaide CivicComms Advisory"
+                    className="w-full h-auto object-cover object-top"
+                  />
+                </picture>
+              </div>
+
+              <div className="mt-6 space-y-1.5">
+                <h2 className="text-xl sm:text-2xl font-bold text-[#003B5C] font-heading">
+                  {FOUNDER_PROFILE.fullName}
+                </h2>
+                <p className="text-xs sm:text-sm font-semibold text-[#0077B6]">
+                  {FOUNDER_PROFILE.role}
+                </p>
+                <p className="text-xs text-slate-600">
+                  {FOUNDER_PROFILE.subtitle} · {FOUNDER_PROFILE.location}
+                </p>
+              </div>
+
+              <div className="mt-5 pt-5 border-t border-slate-200 w-full max-w-xs flex flex-col gap-2.5">
+                <button
+                  onClick={() => onOpenAuditModal('Consultation with Edz')}
+                  className="w-full px-5 py-2.5 bg-[#0077B6] hover:bg-[#005B8C] text-white text-xs font-bold rounded-lg shadow-xs transition-colors"
+                >
+                  Work With Edz
+                </button>
+                <a
+                  href={FOUNDER_PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full px-4 py-2 bg-white hover:bg-slate-50 text-[#003B5C] text-xs font-semibold rounded-lg border border-slate-300 transition-colors inline-flex items-center justify-center gap-2"
+                >
+                  <Linkedin className="w-3.5 h-3.5 text-[#0077B6]" aria-hidden="true" />
+                  <span>Connect on LinkedIn</span>
+                </a>
               </div>
             </div>
 
-            {/* Founder Bio Copy */}
-            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-6 flex flex-col justify-between">
+            {/* Professional Bio (100-150 Words) */}
+            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-6">
               <div className="space-y-4">
-                <div className="flex items-center gap-2 text-xs font-bold text-[#0077B6] uppercase tracking-wider">
-                  <span>Founder Story</span>
-                  <span aria-hidden="true">·</span>
-                  <span>Public Affairs Leadership</span>
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0077B6] uppercase tracking-wider font-heading">
+                  <Compass className="w-4 h-4" aria-hidden="true" />
+                  <span>About Edz · Professional Summary</span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug font-heading">
-                  High-Stakes Parliamentary Experience Meets Modern Digital Inclusivity
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#003B5C] tracking-tight leading-snug font-heading">
+                  Practical Communications Experience Paired With Modern Digital Engagement
                 </h2>
 
-                <div className="space-y-3.5 text-sm text-slate-600 leading-relaxed font-normal">
-                  <p>
-                    Adelaide CivicComms Advisory was established by a senior public administration and communications specialist with over <strong>18 years of direct experience in parliamentary public relations, ministerial press offices, and state government communications</strong>.
-                  </p>
-                  <p>
-                    Having guided Cabinet Ministers, Members of Parliament, and departmental heads through contentious infrastructure rollouts, public inquiries, and royal commissions, Victoria recognized that South Australia's civic sector — from local councils to community not-for-profits and independent election candidates — required communications counsel grounded in real institutional reality.
-                  </p>
-                  <p>
-                    Unlike traditional creative agencies that treat civic governance like retail consumer marketing, we understand the <strong>South Australian Local Government Act 1999</strong>, statutory Caretaker restrictions, State Records Act archival duties, the Planning, Development and Infrastructure Act Community Engagement Charter, and strict Freedom of Information (FOI) transparency.
-                  </p>
+                <div className="space-y-3.5 text-sm sm:text-base text-[#333333] leading-relaxed font-normal">
+                  {FOUNDER_PROFILE.professionalBioParagraphs.map((para, idx) => (
+                    <p key={idx}>{para}</p>
+                  ))}
                 </div>
               </div>
 
-              {/* Verified Credentials */}
-              <div className="pt-6 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs text-slate-700">
-                <div>
-                  <span className="font-bold text-slate-900 block font-heading">18+ Years</span>
-                  <span className="text-slate-500 text-[11px]">Parliamentary & Government Public Relations</span>
-                </div>
-                <div>
-                  <span className="font-bold text-slate-900 block font-heading">90+ Projects</span>
-                  <span className="text-slate-500 text-[11px]">Delivered Across SA Councils & NFPs</span>
-                </div>
-                <div>
-                  <span className="font-bold text-slate-900 block font-heading">Zero Breaches</span>
-                  <span className="text-slate-500 text-[11px]">Electoral Caretaker Protocol Record</span>
+              {/* Core Focus Areas */}
+              <div className="pt-5 border-t border-slate-200 space-y-3">
+                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block font-heading">
+                  Core Perspectives & Areas of Practice
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {FOUNDER_PROFILE.focusAreas.map((area) => (
+                    <span
+                      key={area}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F7F9FB] text-[#003B5C] border border-[#DCE3EA] rounded-md text-xs font-medium"
+                    >
+                      <CheckCircle className="w-3.5 h-3.5 text-[#2A9D8F] shrink-0" aria-hidden="true" />
+                      <span>{area}</span>
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
@@ -146,23 +139,141 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenAuditMod
         </div>
       </section>
 
-      {/* Core Values (5 Pillars matching brief) */}
+      {/* Version 3: Founder Story (200-300 Words) & Personal Message */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Main Founder Story */}
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-xs space-y-5">
+            <div className="space-y-2">
+              <span className="text-xs font-bold text-[#0077B6] uppercase tracking-wider block font-heading">
+                Founder Story
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#003B5C] tracking-tight font-heading">
+                Why Edz Established Adelaide CivicComms Advisory
+              </h2>
+            </div>
+
+            <div className="space-y-4 text-sm sm:text-base text-[#333333] leading-relaxed font-normal">
+              {FOUNDER_PROFILE.founderStoryParagraphs.map((para, idx) => (
+                <p key={idx}>{para}</p>
+              ))}
+            </div>
+          </div>
+
+          {/* Personal Message Section + Mission Card */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-[#003B5C] text-white rounded-2xl p-8 shadow-md border border-[#002840] space-y-5">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#D4A017] uppercase tracking-wider font-heading">
+                <Quote className="w-4 h-4" aria-hidden="true" />
+                <span>A Message from Edz</span>
+              </div>
+
+              <blockquote className="text-base sm:text-lg text-slate-100 leading-relaxed font-normal italic">
+                "{FOUNDER_PROFILE.personalMessage}"
+              </blockquote>
+
+              <div className="pt-4 border-t border-white/15 flex items-center gap-3.5">
+                <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4A017] bg-white shrink-0">
+                  <picture>
+                    <source srcSet={civicImages.founder400} type="image/webp" />
+                    <img
+                      src={civicImages.founder}
+                      alt="Edz, founder of Adelaide CivicComms Advisory"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </picture>
+                </div>
+                <div>
+                  <span className="block text-sm font-bold text-white font-heading">
+                    Edz
+                  </span>
+                  <span className="block text-xs text-teal-300">
+                    Founder, Adelaide CivicComms Advisory
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Consultancy Purpose */}
+            <div className="bg-[#F7F9FB] rounded-2xl border border-[#DCE3EA] p-7 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#0077B6] uppercase tracking-wider font-heading">
+                <Users className="w-4 h-4" aria-hidden="true" />
+                <span>Who We Partner With</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#333333] leading-relaxed">
+                Whether working with metropolitan or regional councils, state government agencies, elected representatives, community candidates, or not-for-profit organisations, Edz brings the same steady focus: clear public communications, respectful dialogue, and practical results.
+              </p>
+              <button
+                onClick={() => onNavigate('services')}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0077B6] hover:text-[#005B8C] transition-colors pt-1"
+              >
+                <span>Explore Practice Pillars</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Work With Edz (4 Value Cards) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10">
           <span className="text-xs font-bold text-[#0077B6] uppercase tracking-wider block mb-1 font-heading">
-            Ethical Governance
+            Our Advisory Approach
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-heading">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#003B5C] tracking-tight font-heading">
+            Why Work With Edz
+          </h2>
+          <p className="mt-2 text-xs sm:text-sm text-slate-600">
+            A calm, practical, and relationship-led approach designed for public-facing organisations across South Australia.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {WHY_WORK_WITH_EDZ.map((card, idx) => {
+            const IconComponent = whyWorkIcons[idx % whyWorkIcons.length];
+            return (
+              <div
+                key={card.id}
+                className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs hover:border-[#0077B6] hover:shadow-md transition-all flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <div className="w-11 h-11 rounded-lg bg-[#003B5C]/5 border border-[#003B5C]/10 flex items-center justify-center text-[#0077B6]">
+                    <IconComponent className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-base font-bold text-[#003B5C] leading-snug font-heading">
+                    {card.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#333333] leading-relaxed font-normal">
+                    {card.description}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-[#2A9D8F] font-mono">
+                  <span>0{idx + 1} · PRINCIPLE</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Core Values (5 Pillars) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="text-xs font-bold text-[#0077B6] uppercase tracking-wider block mb-1 font-heading">
+            Ethical Standards
+          </span>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#003B5C] tracking-tight font-heading">
             Our Core Values
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-slate-600">
-            Five principles that govern every consultation campaign, crisis protocol, and candidate engagement.
+            Five principles that guide every community consultation, stakeholder briefing, and communications campaign.
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {CORE_VALUES.map((val, idx) => (
-            <div 
+            <div
               key={val.title}
               className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs hover:border-[#0077B6] transition-all flex flex-col justify-between"
             >
@@ -182,108 +293,85 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenAuditMod
         </div>
       </section>
 
-      {/* Interactive Experience Timeline */}
+      {/* Professional Profile Section (Immediately Before Final Call-to-Action) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold text-[#0077B6] uppercase tracking-wider block mb-1 font-heading">
-            Career Evolution
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-heading">
-            Three Phases of Public Affairs Leadership
-          </h2>
-          <p className="mt-2 text-xs sm:text-sm text-slate-600">
-            Select a career phase to explore key milestones in state communications, digital governance, and advisory practice.
-          </p>
-        </div>
-
-        {/* Phase Selector Tabs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-2 max-w-3xl mx-auto mb-8 p-1.5 bg-slate-200/70 rounded-xl">
-          {TIMELINE_PHASES.map((phase, idx) => (
-            <button
-              key={phase.phase}
-              onClick={() => setActivePhaseIndex(idx)}
-              className={`w-full sm:w-auto flex-1 px-4 py-2.5 rounded-lg text-xs font-bold transition-all text-center whitespace-nowrap font-heading ${
-                activePhaseIndex === idx
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <span className="block font-bold">{phase.phase} ({phase.period})</span>
-              <span className="text-[11px] font-normal text-slate-500">{phase.tag}</span>
-            </button>
-          ))}
-        </div>
-
-        {/* Active Phase Card */}
-        {(() => {
-          const current = TIMELINE_PHASES[activePhaseIndex];
-          return (
-            <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-xs max-w-4xl mx-auto space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-200">
-                <div>
-                  <span className="text-xs font-bold text-[#0077B6] uppercase tracking-wider font-heading">
-                    {current.phase} · {current.period}
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1 font-heading">
-                    {current.title}
-                  </h3>
-                </div>
-                <span className="px-3 py-1 bg-slate-100 text-slate-700 rounded-md text-xs font-medium self-start sm:self-auto">
-                  {current.tag}
-                </span>
+        <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="flex items-start sm:items-center gap-5">
+              <div className="w-20 h-28 sm:w-24 sm:h-32 rounded-xl overflow-hidden border border-slate-200 shadow-xs bg-[#F7F9FB] shrink-0">
+                <picture>
+                  <source srcSet={civicImages.founder400} type="image/webp" />
+                  <img
+                    src={civicImages.founder}
+                    alt="Edz, founder of Adelaide CivicComms Advisory"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </picture>
               </div>
-
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
-                {current.summary}
-              </p>
-
-              <div className="space-y-3 pt-2">
-                <span className="text-xs font-bold text-slate-900 uppercase tracking-wider block font-heading">
-                  Key Legislative & Strategic Milestones:
+              <div className="space-y-1.5">
+                <span className="text-xs font-bold text-[#0077B6] uppercase tracking-wider block font-heading">
+                  Professional Verification
                 </span>
-                <ul className="space-y-2.5">
-                  {current.keyPoints.map((point, i) => (
-                    <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-slate-600 font-normal">
-                      <CheckCircle className="w-4 h-4 text-[#2A9D8F] shrink-0 mt-0.5" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+                <h2 className="text-xl sm:text-2xl font-bold text-[#003B5C] font-heading">
+                  Professional Profile
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 max-w-xl">
+                  Learn more about Edz's professional background, experience, and qualifications through LinkedIn.
+                </p>
+                <div className="pt-1">
+                  <span className="block text-sm font-bold text-slate-900 font-heading">
+                    {FOUNDER_PROFILE.fullName}
+                  </span>
+                  <span className="block text-xs text-slate-600">
+                    {FOUNDER_PROFILE.subtitle}
+                  </span>
+                </div>
               </div>
             </div>
-          );
-        })()}
+
+            <a
+              href={FOUNDER_PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#0077B6] hover:bg-[#005B8C] text-white text-xs sm:text-sm font-bold rounded-lg shadow-xs transition-colors whitespace-nowrap"
+            >
+              <Linkedin className="w-4 h-4" aria-hidden="true" />
+              <span>View LinkedIn Profile</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
       </section>
 
-      {/* LGA Panel Procurement Pre-Qualifications */}
+      {/* Final About Page Call-to-Action */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-slate-100/90 rounded-2xl border border-slate-200 p-8 sm:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold text-[#003B5C] uppercase tracking-wider">
-                <FileCheck2 className="w-4 h-4 text-[#0077B6]" />
-                <span>Statutory Procurement Ready</span>
+                <FileCheck2 className="w-4 h-4 text-[#0077B6]" aria-hidden="true" />
+                <span>Work With Edz</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-heading">
-                Pre-Qualified for South Australian Local Government Procurement
+                Ready to Strengthen Your Community & Stakeholder Communications?
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                Council Chief Executive Officers, Directors of Corporate Services, and Procurement Leads can engage Adelaide CivicComms Advisory directly or via established standing offer panels. We meet all South Australian public sector probity, professional indemnity ($20M), and public liability requirements.
+                Whether you represent a South Australian local council, government agency, elected leader, community campaign, or not-for-profit organisation, Edz welcomes a practical, confidential conversation about how Adelaide CivicComms Advisory can support your goals.
               </p>
             </div>
 
             <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
               <button
-                onClick={() => onOpenAuditModal('Standing Offer Briefing')}
+                onClick={() => onOpenAuditModal('Consultation with Edz')}
                 className="w-full px-5 py-3 bg-[#003B5C] hover:bg-[#002840] text-white font-bold text-xs rounded-lg shadow transition-colors text-center"
               >
-                Request Standing Offer Rates
+                Book a 30-Min Civic Strategy Audit
               </button>
               <button
                 onClick={() => onNavigate('contact')}
                 className="w-full px-5 py-3 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs border border-slate-300 rounded-lg transition-colors text-center"
               >
-                Contact Victoria Square Office
+                Contact Adelaide CivicComms Advisory
               </button>
             </div>
           </div>

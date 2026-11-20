@@ -10,8 +10,8 @@ import {
 
 export const WHY_US_PILLARS = [
   {
-    title: '18+ Years Public Affairs Experience',
-    desc: 'Founded by a senior practitioner with deep experience directing parliamentary press offices, ministerial media operations, and high-profile public campaigns across South Australia.'
+    title: 'Relationship-Focused Communications',
+    desc: 'Founded by Edz, a South Australian communications and stakeholder engagement professional combining practical experience in relationship management, public relations, administration, and digital marketing.'
   },
   {
     title: 'Governance-Aware Communication',
@@ -119,12 +119,12 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     tagline: 'Protecting institutional credibility, chamber decorum, and constituent trust when scrutiny mounts.',
     description: 'Civic leaders operate under acute public visibility, 24/7 social media chatter, and Freedom of Information scrutiny. We provide senior-level counsel for Mayors, CEOs, and Executive Directors, structuring incident protocols, media briefings, and proactive disclosure.',
     services: [
-      'Public affairs strategy & ministerial liaison',
+      'Public affairs & stakeholder communication strategy',
       'Issues management & crisis communications',
-      'Media relations & press gallery pitching',
+      'Media relations & press communication',
       'Executive communications for Mayors & CEOs',
       'Reputation management & chamber decorum protocols',
-      'Speech writing & parliamentary testimony preparation',
+      'Executive speech writing & policy briefing support',
       'Stakeholder mapping & key influencer engagement'
     ],
     benefits: [
@@ -274,7 +274,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       }
     ],
     quote: {
-      text: 'Having senior advisors who had managed high-stakes parliamentary situations meant our staff felt protected and our council maintained complete legal composure.',
+      text: 'Having clear, calm communications counsel during an intense public gallery incident meant our staff felt protected and our council maintained complete composure and transparency.',
       author: 'Pauline R. King PSM',
       role: 'Chief Executive Officer',
       organization: 'Adelaide Regional LGA'
@@ -501,42 +501,66 @@ export const CORE_VALUES = [
   }
 ];
 
-export const TIMELINE_PHASES = [
+export const FOUNDER_PROFILE = {
+  displayName: 'Edz',
+  fullName: 'Edmapi (Edz) Cagbabanua',
+  role: 'Founder, Adelaide CivicComms Advisory',
+  subtitle: 'Communications and Stakeholder Engagement Professional',
+  location: 'Adelaide, South Australia',
+  linkedinUrl: 'https://www.linkedin.com/in/edmapi-cagbabanua/',
+  shortBio:
+    'Edmapi (Edz) Cagbabanua is a communications and stakeholder engagement professional based in Adelaide with more than 18 years of experience helping elected representatives, organisations, and communities navigate complex communication challenges. Through Adelaide CivicComms Advisory, Edz helps councils, government agencies, elected representatives, and not-for-profit organisations build trust, strengthen engagement, and communicate with impact.',
+  homepageCta: {
+    heading: 'Need a trusted communications partner?',
+    description:
+      "Whether you're planning a community consultation, strengthening stakeholder relationships, preparing an advocacy campaign, or elevating your organisation's public profile, Adelaide CivicComms Advisory can help.",
+    primaryButton: 'Book Your Free Strategy Consultation →',
+    secondaryButton: 'Learn More About Edz →'
+  },
+  professionalBioParagraphs: [
+    'Adelaide CivicComms Advisory was founded by Edmapi (Edz) Cagbabanua, a communications and stakeholder engagement professional based in Adelaide, South Australia, with more than 18 years of experience helping elected representatives, organisations, and communities navigate complex communication challenges.',
+    'With practical experience spanning relationship management, public relations, strategic communications, community engagement, administration, and digital marketing, Edz understands the realities of public-facing communication challenges—from building stakeholder trust and strengthening reputation management to supporting community-centred decision making.',
+    'Through an approachable, ethical, and practical advisory style, Edz partners with South Australian councils, government agencies, elected representatives, political candidates, and not-for-profit organisations to communicate clearly, listen genuinely, and deliver measurable community impact.'
+  ],
+  founderStoryParagraphs: [
+    'Edz is a South Australia-based communications and stakeholder engagement professional with more than 18 years of experience working closely with elected representatives, organisations, and communities navigating complex public expectations. Across hands-on roles in relationship management, public relations, strategic communications, community engagement, administration, and digital marketing, Edz has seen firsthand how easily trust can erode when organisations speak at communities rather than with them.',
+    'Adelaide CivicComms Advisory was established in response to a clear gap across South Australia. Too often, local councils, government agencies, elected representatives, candidates, and not-for-profit organisations are forced to choose between generic commercial marketing agencies that overlook public-sector sensitivity or stretched internal teams struggling to keep up with growing consultation and digital demands. Edz founded the consultancy to offer a thoughtful, relationship-focused alternative—one grounded in strategic communications Adelaide leaders can rely on, paired with accessible public relations Adelaide and South Australian communities genuinely trust.',
+    "At the heart of Edz's approach is a belief that effective public communications and government communications require both strategic clarity and everyday practicality. Good strategy only works when it translates into clear plain-English messaging, accessible consultation pathways, respectful stakeholder engagement, and consistent follow-through.",
+    'Whether supporting a regional or metropolitan council on community engagement, advising an organisation through reputation-sensitive issues, or helping community-focused leaders communicate their vision clearly, Edz brings calm professionalism, ethical judgement, and an unwavering commitment to community-centred decision making across South Australia.'
+  ],
+  personalMessage:
+    'I established Adelaide CivicComms Advisory to help organisations communicate clearly, engage meaningfully, and build stronger relationships with their communities. Across every council consultation, public campaign, and stakeholder conversation, I believe effective communication is about building trust, creating genuine understanding, and helping people feel heard.',
+  focusAreas: [
+    'Building trust',
+    'Stakeholder relationships',
+    'Meaningful community engagement',
+    'Strategic communication',
+    'Reputation management',
+    'Public-facing communication challenges',
+    'Community-centred decision making'
+  ]
+};
+
+export const WHY_WORK_WITH_EDZ = [
   {
-    phase: 'Phase 1',
-    period: '2005 – 2017',
-    title: 'High-Stakes Parliamentary Public Affairs (18+ Yrs)',
-    tag: 'Parliamentary & Ministerial Press Gallery',
-    summary: 'Directing ministerial press offices, managing national and state press gallery relations, and drafting high-stakes legislative messaging.',
-    keyPoints: [
-      'Chief Media Advisor to Cabinet Ministers handling regional development, infrastructure, and local government portfolios.',
-      'Managed 200+ crisis press conferences, royal commission briefings, and parliamentary inquiry submissions with zero uncorrected retractions.',
-      'Authored pivotal ministerial policy statements shaping state-wide local government governance and community infrastructure investments.'
-    ]
+    id: 'relationship-focused',
+    title: 'Relationship-Focused Communication',
+    description: 'Building trust through meaningful stakeholder and community relationships.'
   },
   {
-    phase: 'Phase 2',
-    period: '2017 – 2021',
-    title: 'Digital Ecosystem Pioneer & Public Engagement Architect',
-    tag: 'Government Digital Transformation',
-    summary: 'Pioneering early digital constituent interaction systems, democratic consultation portals, and ethical moderation frameworks across South Australia.',
-    keyPoints: [
-      'Architect of blended digital/in-person consultation methodologies adopted by statutory planning authorities.',
-      'Pioneered early social media risk moderation protocols following High Court rulings on digital publisher liability.',
-      'Advised statutory boards on digital transparency, FOI proactive release models, and livestreaming best practices.'
-    ]
+    id: 'community-engagement',
+    title: 'Community Engagement Mindset',
+    description: 'Helping organisations create genuine dialogue and participation.'
   },
   {
-    phase: 'Phase 3',
-    period: '2021 – Present',
-    title: 'Public Administration & Civic Advisory (Adelaide, SA)',
-    tag: 'Adelaide CivicComms Advisory',
-    summary: 'Modernizing digital outreach, crisis protection, and public participation for South Australia’s 68 local councils, statutory boards, and NFPs.',
-    keyPoints: [
-      'Established Adelaide CivicComms Advisory at Victoria Square / Tarntanyangga to provide uncompromised civic counsel.',
-      'Pre-qualified panel provider for LGA Procurement and registered SA Tenders advisory partner.',
-      'Delivered 90+ successful civic consultations, caretaker audits, and crisis mitigation engagements across SA.'
-    ]
+    id: 'strategic-practical',
+    title: 'Strategic Yet Practical',
+    description: 'Combining communication strategy with achievable real-world implementation.'
+  },
+  {
+    id: 'public-stakeholders',
+    title: 'Understanding Public and Community Stakeholders',
+    description: 'Supporting organisations that need to communicate with diverse audiences and communities.'
   }
 ];
 

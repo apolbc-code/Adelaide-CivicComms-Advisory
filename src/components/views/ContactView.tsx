@@ -532,12 +532,12 @@ export const ContactView: React.FC<ContactViewProps> = ({ onNavigate, onOpenAudi
                   <div>
                     <span className="font-semibold text-slate-900 block font-heading">Professional Network</span>
                     <a 
-                      href="https://www.linkedin.com" 
+                      href="https://www.linkedin.com/in/edmapi-cagbabanua/" 
                       target="_blank" 
                       rel="noopener noreferrer" 
                       className="text-xs text-[#0077B6] hover:underline"
                     >
-                      Adelaide CivicComms Advisory on LinkedIn
+                      Edmapi (Edz) Cagbabanua on LinkedIn
                     </a>
                   </div>
                 </div>

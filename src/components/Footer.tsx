@@ -11,8 +11,10 @@ import {
   Linkedin, 
   Send, 
   CheckCircle2,
-  Vote
+  Vote,
+  ExternalLink
 } from 'lucide-react';
+import { FOUNDER_PROFILE } from '../data/civicData';
 
 interface FooterProps {
   onNavigate: (page: PageId) => void;
@@ -93,7 +95,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuditModal }) 
               </div>
             </div>
             <p className="text-sm text-slate-300 leading-relaxed pr-4">
-              Integrity-led community engagement, strategic communications, public affairs, and election communications backed by over 18 years of real public sector and parliamentary experience across South Australia.
+              Relationship-focused community engagement, strategic communications, public relations, and election communications supporting councils, government agencies, elected representatives, and not-for-profits across South Australia.
             </p>
             <div className="pt-2 flex flex-col gap-2 text-xs text-slate-400">
               <div className="flex items-center gap-2">
@@ -160,7 +162,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuditModal }) 
                   onClick={() => onNavigate('about')}
                   className="hover:text-white hover:underline transition-colors text-left"
                 >
-                  About & Leadership
+                  Meet Edz (About)
                 </button>
               </li>
               <li>
@@ -266,12 +268,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuditModal }) 
               <div className="flex items-center gap-2.5 pt-1">
                 <Linkedin className="w-4 h-4 text-[#D4A017] shrink-0" />
                 <a 
-                  href="https://www.linkedin.com" 
+                  href={FOUNDER_PROFILE.linkedinUrl}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="text-xs text-slate-300 hover:text-white hover:underline"
                 >
-                  LinkedIn Profile
+                  Founder LinkedIn Profile
                 </a>
               </div>
             </div>
@@ -287,8 +289,62 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuditModal }) 
           </div>
         </div>
 
+        {/* Founder Trust & Professional Verification Section */}
+        <div className="mt-12 pt-8 border-t border-white/10">
+          <div className="bg-[#001F33]/80 rounded-xl border border-white/10 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="flex items-center gap-4">
+              <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#D4A017] bg-white shrink-0">
+                <picture>
+                  <source srcSet={civicImages.founder400} type="image/webp" />
+                  <img
+                    src={civicImages.founder}
+                    alt="Edz, founder of Adelaide CivicComms Advisory"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </picture>
+              </div>
+              <div className="space-y-0.5">
+                <h3 className="text-xs font-bold text-[#D4A017] uppercase tracking-wider font-heading">
+                  Founder
+                </h3>
+                <p className="text-sm sm:text-base font-bold text-white font-heading">
+                  {FOUNDER_PROFILE.fullName}
+                </p>
+                <p className="text-xs text-slate-200 font-medium">
+                  {FOUNDER_PROFILE.role}
+                </p>
+                <p className="text-xs text-slate-400">
+                  {FOUNDER_PROFILE.subtitle}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={FOUNDER_PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs text-teal-300 hover:text-white hover:underline transition-colors"
+              >
+                <Linkedin className="w-4 h-4 text-[#D4A017]" aria-hidden="true" />
+                <span>linkedin.com/in/edmapi-cagbabanua</span>
+              </a>
+              <a
+                href={FOUNDER_PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-[#0077B6] hover:bg-[#005B8C] text-white text-xs font-bold rounded-lg shadow-xs transition-colors"
+              >
+                <Linkedin className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Professional Profile</span>
+                <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
             © {new Date().getFullYear()} Adelaide CivicComms Advisory Pty Ltd. All rights reserved. ABN 42 618 920 114.
           </div>

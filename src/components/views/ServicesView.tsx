@@ -37,7 +37,7 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onNavigate, onOpenAu
       keyDeliverable = 'Hybrid print rate notices, township workshops, and accessible mobile surveys';
     } else if (orgType === 'statutory') {
       reachEstimate = 'State-wide South Australian stakeholders & industry peak bodies';
-      keyDeliverable = 'Statutory notification, ministerial briefing packs, and risk matrix';
+      keyDeliverable = 'Statutory notification, executive briefing packs, and stakeholder engagement matrix';
     } else if (orgType === 'nfp') {
       reachEstimate = '20,000+ Community members, clients, and disability advocacy networks';
       keyDeliverable = 'Easy Read resources, WCAG 2.1 AA certified constituent feedback mechanism';

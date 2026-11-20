@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PageId } from '../../types';
 import { civicImages } from '../../assets/images';
-import { WHY_US_PILLARS, AUDIENCE_PAIN_POINTS } from '../../data/civicData';
+import { WHY_US_PILLARS, AUDIENCE_PAIN_POINTS, FOUNDER_PROFILE } from '../../data/civicData';
 import { 
   ShieldCheck, 
   ArrowRight, 
@@ -36,7 +36,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenAuditModal
     {
       num: '02',
       title: 'Strategic PR & Public Affairs',
-      desc: 'High-stakes media management, ministerial liaison, speechwriting, and rapid-response reputation defense for CEOs, Mayors, and public agencies.',
+      desc: 'Strategic media relations, issues management, stakeholder communication, and rapid-response reputation protection for councils, agencies, and community leaders.',
       target: 'services' as PageId
     },
     {
@@ -111,7 +111,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenAuditModal
                 <p className="text-xs text-slate-300 font-medium flex flex-wrap items-center gap-y-1.5 gap-x-3">
                   <span className="inline-flex items-center gap-1.5 text-teal-300 font-semibold">
                     <ShieldCheck className="w-4 h-4 text-[#2A9D8F]" />
-                    <span>18+ Years Public Affairs Experience</span>
+                    <span>18+ Years Experience · Founded by Edz</span>
                   </span>
                   <span aria-hidden="true" className="text-slate-500">·</span>
                   <span>Aligned with SA Local Government Act Standards</span>
@@ -134,6 +134,75 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenAuditModal
                 <div className="absolute bottom-4 left-4 right-4 text-xs text-slate-200">
                   <span className="font-bold text-white block font-heading">Adelaide Town Hall · Local Government Civic Seat</span>
                   <span className="text-slate-300 text-[11px]">King William Street · Municipal centre for South Australian civic governance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Edz — Dedicated Homepage Founder Section (After Hero, Before Services) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
+            {/* Left Column: Uploaded Edz Founder Office Portrait */}
+            <div className="lg:col-span-5 bg-[#F7F9FB] p-6 sm:p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
+              <div className="w-full max-w-sm rounded-xl overflow-hidden shadow-md border border-slate-200 bg-white">
+                <picture>
+                  <source
+                    srcSet={`${civicImages.founder400} 480w, ${civicImages.founder800} 800w`}
+                    sizes="(max-width: 1024px) 100vw, 384px"
+                    type="image/webp"
+                  />
+                  <img
+                    src={civicImages.founder}
+                    alt="Edz, founder of Adelaide CivicComms Advisory"
+                    className="w-full h-auto object-cover object-top"
+                  />
+                </picture>
+              </div>
+            </div>
+
+            {/* Right Column: Meet Edz Bio + Primary Call to Action */}
+            <div className="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-6">
+              <div className="space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0077B6] uppercase tracking-wider font-heading">
+                  <span>Founder & Principal Advisor</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Adelaide, South Australia</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#003B5C] tracking-tight font-heading">
+                  Meet Edz
+                </h2>
+                <p className="text-sm sm:text-base text-[#333333] leading-relaxed font-normal">
+                  {FOUNDER_PROFILE.shortBio}
+                </p>
+              </div>
+
+              {/* Primary Call to Action */}
+              <div className="p-6 sm:p-7 rounded-xl bg-[#F7F9FB] border border-[#DCE3EA] border-l-4 border-l-[#0077B6] space-y-4">
+                <div className="space-y-2">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#003B5C] font-heading">
+                    {FOUNDER_PROFILE.homepageCta.heading}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-[#333333] leading-relaxed font-normal">
+                    {FOUNDER_PROFILE.homepageCta.description}
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                  <button
+                    onClick={() => onOpenAuditModal('Free Strategy Consultation')}
+                    className="px-6 py-3 bg-[#0077B6] hover:bg-[#005B8C] active:bg-[#004870] text-white font-bold text-xs sm:text-sm rounded-lg shadow-sm transition-colors text-center whitespace-nowrap"
+                  >
+                    {FOUNDER_PROFILE.homepageCta.primaryButton}
+                  </button>
+                  <button
+                    onClick={() => onNavigate('about')}
+                    className="px-5 py-3 bg-white hover:bg-slate-50 text-[#003B5C] font-bold text-xs sm:text-sm rounded-lg border border-slate-300 transition-colors text-center whitespace-nowrap"
+                  >
+                    {FOUNDER_PROFILE.homepageCta.secondaryButton}
+                  </button>
                 </div>
               </div>
             </div>
