@@ -173,15 +173,10 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenAuditMod
               </blockquote>
 
               <div className="pt-4 border-t border-white/15 flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-[#D4A017] bg-white shrink-0">
-                  <picture>
-                    <source srcSet={civicImages.founder400} type="image/webp" />
-                    <img
-                      src={civicImages.founder}
-                      alt="Edz, founder of Adelaide CivicComms Advisory"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </picture>
+                <div className="w-11 h-11 rounded-full bg-[#D4A017]/15 border-2 border-[#D4A017] flex items-center justify-center shrink-0">
+                  <span className="text-base font-extrabold text-[#D4A017] font-heading" aria-hidden="true">
+                    E
+                  </span>
                 </div>
                 <div>
                   <span className="block text-sm font-bold text-white font-heading">
@@ -297,13 +292,17 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenAuditMod
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-2xl border border-slate-200 p-8 sm:p-10 shadow-sm">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="flex items-start sm:items-center gap-5">
-              <div className="w-20 h-28 sm:w-24 sm:h-32 rounded-xl overflow-hidden border border-slate-200 shadow-xs bg-[#F7F9FB] shrink-0">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6">
+              <div className="w-28 sm:w-32 aspect-[2/3] rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-[#F7F9FB] shrink-0">
                 <picture>
-                  <source srcSet={civicImages.founder400} type="image/webp" />
+                  <source
+                    srcSet={`${civicImages.founderProfile400} 480w, ${civicImages.founderProfile800} 800w`}
+                    sizes="(max-width: 640px) 112px, 128px"
+                    type="image/webp"
+                  />
                   <img
-                    src={civicImages.founder}
-                    alt="Edz, founder of Adelaide CivicComms Advisory"
+                    src={civicImages.founderProfile}
+                    alt="Edz, founder of Adelaide CivicComms Advisory, at office desk"
                     className="w-full h-full object-cover object-top"
                   />
                 </picture>
