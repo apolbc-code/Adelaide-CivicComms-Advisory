@@ -356,6 +356,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenAuditModal }) 
             <span>Freedom of Information Compliance</span>
           </div>
         </div>
+
+        {/* Academic Prototype Disclaimer */}
+        <div className="mt-4 pt-4 border-t border-white/5 text-center md:text-left">
+          <p className="text-[11px] leading-relaxed text-slate-300/90">
+            This website is a student-created prototype developed for an academic assessment at Flinders University. The business, products and services presented are fictional and are not available for purchase or commercial engagement. This website is intended for educational purposes only.
+          </p>
+        </div>
       </div>
     </footer>
   );
