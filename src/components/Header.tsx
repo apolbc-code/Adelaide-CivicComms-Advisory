@@ -35,12 +35,9 @@ export const Header: React.FC<HeaderProps> = ({
 
   const navLinks: { id: PageId; label: string; highlight?: boolean }[] = [
     { id: 'home', label: 'Home' },
-    { id: 'about', label: 'About' },
     { id: 'services', label: 'Services' },
     { id: 'case-studies', label: 'Case Studies' },
-    { id: 'insights', label: 'Insights Hub' },
-    { id: 'blog', label: 'Blog' },
-    { id: 'elections', label: 'Election Comms', highlight: true },
+    { id: 'insights', label: 'Insights & Briefings' },
     { id: 'contact', label: 'Contact' },
   ];
 
