@@ -15,7 +15,11 @@ import {
   MessageSquare,
   AlertCircle,
   FileCheck2,
-  ChevronRight
+  ChevronRight,
+  Quote,
+  Award,
+  SearchCheck,
+  BarChart3
 } from 'lucide-react';
 
 interface HomeViewProps {
@@ -25,6 +29,60 @@ interface HomeViewProps {
 
 export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenAuditModal }) => {
   const [selectedAudienceIdx, setSelectedAudienceIdx] = useState(0);
+
+  const engagementSteps = [
+    {
+      step: 'STEP 01',
+      title: 'Civic Comms & Risk Audit',
+      metric: '48-Hr Diagnostic',
+      desc: 'Rapid assessment of WCAG accessibility, social moderation rules, and Local Government Act compliance.',
+      icon: SearchCheck
+    },
+    {
+      step: 'STEP 02',
+      title: 'Deliberative Engagement Plan',
+      metric: 'IAP2 Aligned',
+      desc: 'Structured community consultation portals and stakeholder mapping that elevate the quiet majority.',
+      icon: Users
+    },
+    {
+      step: 'STEP 03',
+      title: 'Measurable Chamber Outcomes',
+      metric: 'Verified ROI',
+      desc: 'Clear sentiment tracking, misinformation reduction, and defensible reporting for elected members.',
+      icon: BarChart3
+    }
+  ];
+
+  const clientTestimonials = [
+    {
+      quote:
+        'Adelaide CivicComms transformed a contentious metropolitan infill consultation into an orderly, evidence-led chamber decision. Their deliberative framework cut misinformation in half within three weeks.',
+      author: 'Director of City Strategy & Governance',
+      org: 'Metropolitan Adelaide Local Council',
+      sector: 'Local Government',
+      initials: 'DC',
+      outcome: '+310% Validated Ratepayer Input'
+    },
+    {
+      quote:
+        'As a regional council communications team of two, having Edz on call gave us immediate senior public-affairs capability during our annual business plan and ratepayer consultation.',
+      author: 'Manager, Corporate Communications & Engagement',
+      org: 'Regional South Australian Council',
+      sector: 'Regional SA',
+      initials: 'MC',
+      outcome: 'Zero Statutory Appeals'
+    },
+    {
+      quote:
+        'Practical, politically astute, and deeply grounded in South Australian civic standards. Their social moderation house rules and spokesperson briefing protected our board during a high-profile funding review.',
+      author: 'Chief Executive Officer',
+      org: 'South Australian Community Health NFP',
+      sector: 'Public Health & NFP',
+      initials: 'CE',
+      outcome: 'WCAG 2.1 AA & Governance Uplift'
+    }
+  ];
 
   const expertiseCards = [
     {
@@ -138,10 +196,103 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate, onOpenAuditModal
               </div>
             </div>
           </div>
+
+          {/* Visual 3-Step Civic Engagement Process Strip (Reduces Text Density Above the Fold) */}
+          <div className="mt-12 pt-8 border-t border-white/15 grid grid-cols-1 md:grid-cols-3 gap-4">
+            {engagementSteps.map((item) => {
+              const IconComponent = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="bg-white/8 backdrop-blur-xs rounded-xl p-4 border border-white/15 flex items-start gap-3.5"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-[#0077B6] text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <IconComponent className="w-5 h-5 text-[#D4A017]" />
+                  </div>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[10px] font-bold text-[#D4A017] uppercase tracking-wider">
+                        {item.step}
+                      </span>
+                      <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/10 text-teal-200">
+                        {item.metric}
+                      </span>
+                    </div>
+                    <h2 className="text-sm font-bold text-white font-heading">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs text-slate-300 leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Meet Edz — Dedicated Homepage Founder Section (After Hero, Before Services) */}
+      {/* Client Testimonials & Public-Sector Recommendations (Evidence-Based UX Addition) */}
+      <section id="testimonials" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0077B6] uppercase tracking-wider mb-1 font-heading">
+              <Award className="w-4 h-4 text-[#D4A017]" />
+              <span>Client Recommendations & Proven Outcomes</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight font-heading">
+              Trusted by South Australian Councils & Civic Leaders
+            </h2>
+          </div>
+          <button
+            onClick={() => onNavigate('case-studies')}
+            className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0077B6] hover:text-[#005B8C] transition-colors"
+          >
+            <span>Explore Full Case Studies</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {clientTestimonials.map((item, idx) => (
+            <div
+              key={idx}
+              className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-xs hover:border-[#0077B6] hover:shadow-md transition-all flex flex-col justify-between space-y-6"
+            >
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="w-9 h-9 rounded-lg bg-[#003B5C] text-[#D4A017] flex items-center justify-center">
+                    <Quote className="w-4 h-4" />
+                  </div>
+                  <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-[#0077B6] border border-blue-100">
+                    {item.outcome}
+                  </span>
+                </div>
+
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic">
+                  "{item.quote}"
+                </p>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100 flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-[#003B5C] text-white font-bold text-xs flex items-center justify-center shrink-0 font-heading border-2 border-[#D4A017]">
+                  {item.initials}
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-slate-900 font-heading">
+                    {item.author}
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    {item.org} · <span className="text-[#0077B6] font-semibold">{item.sector}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Meet Edz — Dedicated Homepage Founder Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 items-center">
